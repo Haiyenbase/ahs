@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Lương AHS - Tổng Quan & Phương Án</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: #1c1917;
+            min-height: 100vh;
+            padding: 1.5rem;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .meta {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            background: #f1f5f9;
+            color: #1e40af;
+        }
+
+        .tab.active {
+            color: #1e40af;
+            background: white;
+            border-bottom-color: #1e40af;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .formula-box {
+            background: #dbeafe;
+            border: 2px solid #3b82f6;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Cơ chế grid - không hover */
+        .mechanism-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .mechanism-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 0.6rem;
+            padding: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .mechanism-card:hover {
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .mechanism-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .mechanism-formula {
+            background: #dbeafe;
+            padding: 0.6rem;
+            border-radius: 0.4rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .mechanism-table {
+            width: 100%;
+            font-size: 0.85rem;
+            border-collapse: collapse;
+            margin: 0.5rem 0;
+        }
+
+        .mechanism-table th {
+            background: #1e40af;
+            color: white;
+            padding: 0.5rem;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        .mechanism-table td {
+            background: #f0f9ff;
+            padding: 0.5rem;
+            border: 1px solid #bfdbfe;
+            font-size: 0.8rem;
+        }
+
+        .mechanism-list {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.85rem;
+        }
+
+        .mechanism-list li {
+            padding: 0.3rem 0;
+            padding-left: 1.3rem;
+            position: relative;
+        }
+
+        .mechanism-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .note-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem;
+            margin-top: 0.8rem;
+            border-radius: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        .example-box {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 0.8rem;
+            margin-top: 0.8rem;
+            border-radius: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        /* Phương án */
+        .solution-phase {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 0.6rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .phase-number {
+            background: #1e40af;
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .phase-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        .phase-content {
+            margin-left: 3.5rem;
+        }
+
+        .phase-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .phase-steps li {
+            padding: 0.6rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .phase-steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tech-item {
+            background: white;
+            border: 2px solid #bfdbfe;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-name {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 0.3rem;
+        }
+
+        .tech-desc {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #3b82f6;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -1.4rem;
+            top: 0.3rem;
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .timeline-content {
+            background: #f0f9ff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .glossary-item {
+            background: #eff6ff;
+            border-left: 3px solid #1e40af;
+            padding: 0.8rem;
+            border-radius: 0.4rem;
+        }
+
+        .glossary-term {
+            font-weight: 700;
+            color: #1e40af;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .glossary-def {
+            color: #57534e;
+            font-size: 0.8rem;
+        }
+
+        .sheets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .sheet-card {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            border-radius: 0.6rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .sheet-name {
+            font-weight: 700;
+            color: #047857;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .sheet-desc {
+            font-size: 0.75rem;
+            color: #57534e;
+        }
+
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .flow-step {
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            border-radius: 0.6rem;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .flow-step:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .flow-step-number {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            width: 1.8rem;
+            height: 1.8rem;
+            border-radius: 50%;
+            line-height: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .flow-step-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #047857;
+        }
+
+        footer {
+            background: #1e40af;
+            color: white;
+            text-align: center;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .mechanism-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mechanism-card {
+            animation: fadeIn 0.4s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏢 HỆ THỐNG TÍNH LƯƠNG & HOA HỒNG</h1>
+            <div class="subtitle">CÔNG TY CỔ PHẦN BẤT ĐỘNG SẢN AHS</div>
+            <div class="meta">Tầng 04, The Legend Tower, 109 Nguyễn Tuân, Thanh Xuân, Hà Nội | MST: 0109488427</div>
+            <div class="meta">Tháng 01/2026</div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('overview')">📊 Tổng quan</div>
+            <div class="tab" onclick="switchTab('mechanism')">💰 Cơ chế tính lương</div>
+            <div class="tab" onclick="switchTab('solution')">🚀 Phương án triển khai</div>
+        </div>
+
+        <!-- Tab 1: Tổng quan -->
+        <div id="overview" class="tab-content active">
+            <!-- CÔNG THỨC TỔNG -->
+            <div class="section">
+                <div class="section-title">💰 Công Thức Tổng Quát</div>
+                <div class="formula-box">
+                    Tổng lương = Lương cứng + Hoa hồng (GĐKD/TPKD/NVKD) + Thưởng dự án + Phụ cấp - Khấu trừ
+                </div>
+            </div>
+
+            <!-- CẤU TRÚC 13 SHEET -->
+            <div class="section">
+                <div class="section-title">📊 Cấu Trúc 13 Sheet Excel</div>
+                <div class="sheets-grid">
+                    <div class="sheet-card">
+                        <div class="sheet-name">1. BCC T01.2026</div>
+                        <div class="sheet-desc">Bảng chấm công theo ngày</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">2. %T01.2026</div>
+                        <div class="sheet-desc">Bảng lương cơ bản</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">3. Lương CB 01.2026</div>
+                        <div class="sheet-desc">Tổng hợp DS ký HĐ</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">4. Lương CB TP</div>
+                        <div class="sheet-desc">DS tính lương CBQL</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">5. Lương tổng</div>
+                        <div class="sheet-desc">Bảng lương tổng hợp</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">6. Tỷ lệ HH GĐKD</div>
+                        <div class="sheet-desc">Cơ chế HH GĐKD</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">7. Tỷ lệ HH TPKD</div>
+                        <div class="sheet-desc">Tỷ lệ HH TPKD</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">8. Bảng kê HH BO</div>
+                        <div class="sheet-desc">Thưởng Ban TGĐ</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">9. CK LẦN</div>
+                        <div class="sheet-desc">Thanh toán lương</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">10. Hoa Hồng</div>
+                        <div class="sheet-desc">Tổng hợp HH</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">11. HH EKIP HOME</div>
+                        <div class="sheet-desc">HH ekip dự án</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">12. Thưởng dự án</div>
+                        <div class="sheet-desc">Tổng hợp thưởng DA</div>
+                    </div>
+                    <div class="sheet-card">
+                        <div class="sheet-name">13. GTGC T1</div>
+                        <div class="sheet-desc">Giảm trừ gia cảnh</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THUẬT NGỮ -->
+            <div class="section">
+                <div class="section-title">📖 Bảng Thuật Ngữ</div>
+                <div class="glossary-grid">
+                    <div class="glossary-item">
+                        <div class="glossary-term">GĐKD</div>
+                        <div class="glossary-def">Giám đốc Kinh doanh</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">TPKD</div>
+                        <div class="glossary-def">Trưởng phòng Kinh doanh</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">NVKD</div>
+                        <div class="glossary-def">Nhân viên Kinh doanh</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">CTV</div>
+                        <div class="glossary-def">Cộng tác viên</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">HH</div>
+                        <div class="glossary-def">Hoa hồng</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">DS</div>
+                        <div class="glossary-def">Doanh số</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">KKD</div>
+                        <div class="glossary-def">Khối Kinh doanh (A0-A10)</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">PKD</div>
+                        <div class="glossary-def">Phòng Kinh doanh</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">HĐLĐ</div>
+                        <div class="glossary-def">Hợp đồng lao động</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">TV</div>
+                        <div class="glossary-def">Thử việc</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">KPI</div>
+                        <div class="glossary-def">Chỉ tiêu nhân sự</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">GTGC</div>
+                        <div class="glossary-def">Giảm trừ gia cảnh</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LUỒNG TÍNH LƯƠNG -->
+            <div class="section">
+                <div class="section-title">🔄 Luồng Tính Lương (6 Bước)</div>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-step-number">1</div>
+                        <div class="flow-step-text">Chấm công (BCC)</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">2</div>
+                        <div class="flow-step-text">Lương cơ bản (%T)</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">3</div>
+                        <div class="flow-step-text">DS ký HĐ (CB)</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">4</div>
+                        <div class="flow-step-text">Tính HH theo vị trí</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">5</div>
+                        <div class="flow-step-text">Thưởng dự án + Phụ cấp</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">6</div>
+                        <div class="flow-step-text">Tổng lương - GTGC</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Cơ chế tính lương -->
+        <div id="mechanism" class="tab-content">
+            <div class="section">
+                <div class="section-title">💰 Tổng Hợp Cơ Chế Tính Lương</div>
+                
+                <!-- Phân loại tính toán -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 3px solid #f59e0b; border-radius: 0.6rem; padding: 1.5rem;">
+                        <div style="font-size: 1.2rem; font-weight: 700; color: #92400e; margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="font-size: 2rem; margin-right: 0.5rem;">📊</span>
+                            Tính toán trên Excel
+                        </div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #f59e0b; font-weight: bold;">✓</span>
+                                <strong>Hoa hồng</strong> (GĐKD, TPKD, NVKD)
+                            </li>
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #f59e0b; font-weight: bold;">✓</span>
+                                <strong>Thưởng dự án</strong> (theo tiến độ TT)
+                            </li>
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #f59e0b; font-weight: bold;">✓</span>
+                                <strong>HH Ekip HOME</strong> (% theo DA)
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border: 3px solid #3b82f6; border-radius: 0.6rem; padding: 1.5rem;">
+                        <div style="font-size: 1.2rem; font-weight: 700; color: #1e40af; margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="font-size: 2rem; margin-right: 0.5rem;">💻</span>
+                            Tính toán trên Base
+                        </div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                <strong>Lương cứng</strong> (theo HĐLĐ)
+                            </li>
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                <strong>Chấm công</strong> (BCC, ngày công)
+                            </li>
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                <strong>Phụ cấp</strong> (ăn trưa, xăng xe, ĐT)
+                            </li>
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                <strong>BHXH, GTGC</strong> (khấu trừ)
+                            </li>
+                            <li style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                <strong>Thuế TNCN</strong> (biểu lũy tiến)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mechanism-grid">
+                    
+                    <!-- 1. GĐKD -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">1. 👔 Giám đốc Kinh doanh (GĐKD)</div>
+                        
+                        <div class="mechanism-formula">
+                            Lương = Lương cứng + HH GĐKD + Thưởng DA
+                        </div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Lương cứng</p>
+                        <p style="font-size:0.85rem;margin-bottom:0.8rem;">Theo hợp đồng (VD: 25tr/tháng)</p>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Hoa hồng GĐKD</p>
+                        <table class="mechanism-table">
+                            <tr><th>Mức</th><th>% HH</th><th>Điều kiện</th></tr>
+                            <tr><td>M0</td><td>2.3%</td><td>Mức cơ bản</td></tr>
+                            <tr><td>M1</td><td>3.0%</td><td>Đạt chỉ tiêu</td></tr>
+                            <tr><td>M2</td><td>4.5%</td><td>Vượt chỉ tiêu</td></tr>
+                        </table>
+                        
+                        <p style="margin-top:0.8rem;margin-bottom:0.5rem;font-weight:600;">🔹 Tính theo</p>
+                        <p style="font-size:0.85rem;">HH = % × Tổng DS team<br>
+                        DS team = Tổng DS ký HĐ của toàn bộ NVKD trong khối</p>
+                        
+                        <div class="example-box">
+                            <strong>📌 Ví dụ:</strong> GĐKD Hoàng Văn Nghĩa (A3)<br>
+                            Lương cứng: 25tr | DS team: 353tr<br>
+                            HH: 2.3% × 353tr = 8.12tr
+                        </div>
+                    </div>
+
+                    <!-- 2. TPKD -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">2. 📋 Trưởng phòng KD (TPKD)</div>
+                        
+                        <div class="mechanism-formula">
+                            Lương = Lương cứng + HH TPKD
+                        </div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Hoa hồng TPKD</p>
+                        <table class="mechanism-table">
+                            <tr><th>Mức</th><th>% HH</th><th>Điều kiện</th></tr>
+                            <tr><td>M0</td><td>7.0%</td><td>Mức cơ bản</td></tr>
+                            <tr><td>M1</td><td>8.0%</td><td>Đạt chỉ tiêu</td></tr>
+                            <tr><td>M2</td><td>9.0%</td><td>Vượt chỉ tiêu</td></tr>
+                        </table>
+                        
+                        <p style="margin-top:0.8rem;margin-bottom:0.5rem;font-weight:600;">🔹 Tính theo</p>
+                        <p style="font-size:0.85rem;">HH = % × Tổng DS phòng<br>
+                        DS phòng = Tổng DS của phòng/nhóm quản lý</p>
+                        
+                        <div class="note-box">
+                            <strong>⚠️ Lưu ý:</strong> TPKD = Trưởng phòng KD hoặc cán bộ quản lý trực tiếp team
+                        </div>
+                    </div>
+
+                    <!-- 3. NVKD -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">3. 🎯 Nhân viên Kinh doanh (NVKD)</div>
+                        
+                        <div class="mechanism-formula">
+                            Lương = Lương cứng + HH NVKD + Thưởng DA
+                        </div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Lương cứng</p>
+                        <p style="font-size:0.85rem;margin-bottom:0.8rem;">Theo hợp đồng (0đ nếu TV hoặc CTV)</p>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Hoa hồng NVKD</p>
+                        <ul class="mechanism-list">
+                            <li>% theo từng dự án (khác nhau)</li>
+                            <li>VD: 14% DS (dự án Masteri Era)</li>
+                            <li>7% DS (dự án An Lạc)</li>
+                            <li>Tính theo tiến độ thanh toán</li>
+                        </ul>
+                        
+                        <p style="margin-top:0.8rem;margin-bottom:0.5rem;font-weight:600;">🔹 Thưởng dự án</p>
+                        <p style="font-size:0.85rem;">Thưởng riêng theo chính sách từng DA</p>
+                        
+                        <div class="note-box">
+                            <strong>📊 Tính công:</strong><br>
+                            - Chính thức: Tính đủ lương cứng<br>
+                            - Thử việc: Tính theo ngày công thực tế
+                        </div>
+                    </div>
+
+                    <!-- 4. CTV -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">4. 🤝 Cộng tác viên (CTV)</div>
+                        
+                        <div class="mechanism-formula">
+                            Thu nhập = HH theo DS + Thưởng (nếu có)
+                        </div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Đặc điểm</p>
+                        <ul class="mechanism-list">
+                            <li>Không có lương cứng</li>
+                            <li>Chỉ hưởng HH khi có DS</li>
+                            <li>% HH theo từng dự án</li>
+                            <li>Không tính công chấm công</li>
+                        </ul>
+                        
+                        <p style="margin-top:0.8rem;margin-bottom:0.5rem;font-weight:600;">🔹 Hoa hồng</p>
+                        <p style="font-size:0.85rem;">Theo % riêng của từng dự án<br>
+                        (thường thấp hơn NVKD chính thức)</p>
+                        
+                        <div class="note-box">
+                            <strong>✅ Ưu điểm:</strong> Linh hoạt thời gian<br>
+                            <strong>⚠️ Lưu ý:</strong> Thu nhập không ổn định
+                        </div>
+                    </div>
+
+                    <!-- 5. Ban TGĐ -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">5. 🏆 Ban Tổng Giám đốc</div>
+                        
+                        <div class="mechanism-formula">
+                            Lương = Lương cứng + Thưởng KQKD
+                        </div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Thưởng KQKD</p>
+                        <ul class="mechanism-list">
+                            <li>Tỷ lệ: 0.01% × Tổng DT công ty</li>
+                            <li>Chia theo khối quản lý (A0, A1...)</li>
+                            <li>Tính theo doanh thu thực tế tháng</li>
+                        </ul>
+                        
+                        <div class="example-box">
+                            <strong>📊 Ví dụ:</strong><br>
+                            Tổng DT: 758tr<br>
+                            Thưởng BO: 0.01% = 75.8k/khối
+                        </div>
+                        
+                        <div class="note-box">
+                            <strong>📊 Sheet:</strong> "Bảng kê HH BO" - Thưởng kết quả KD cho Ban TGĐ
+                        </div>
+                    </div>
+
+                    <!-- 6. Ekip Dự án -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">6. 🏘️ Ekip Dự án (HOME)</div>
+                        
+                        <div class="mechanism-formula">
+                            HH Ekip = % Ekip × Giá tính phí DV
+                        </div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Cơ chế</p>
+                        <ul class="mechanism-list">
+                            <li>% Ekip: 4% (VD Masteri Era)</li>
+                            <li>Tính theo tiến độ TT kỳ này</li>
+                            <li>Chia theo GĐDA và team</li>
+                        </ul>
+                        
+                        <div class="example-box">
+                            <strong>📊 Ví dụ:</strong><br>
+                            DA Masteri: Giá DV 11.99 tỷ<br>
+                            HH Ekip 4% = 3.89tr (GĐDA Hoàng Văn Nghĩa)
+                        </div>
+                        
+                        <div class="note-box">
+                            <strong>📊 Sheet:</strong> "HH EKIP HOME" - Hoa hồng bộ phận ekip các dự án
+                        </div>
+                    </div>
+
+                    <!-- 7. Chấm công -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">7. ⏰ Hệ thống Chấm công</div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Ký hiệu chấm công</p>
+                        <table class="mechanism-table">
+                            <tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr>
+                            <tr><td>1.0</td><td>Đi làm đủ 1 ngày</td></tr>
+                            <tr><td>0.5</td><td>Đi làm nửa ngày</td></tr>
+                            <tr><td>L</td><td>Nghỉ phép/lễ</td></tr>
+                            <tr><td>N</td><td>Không đi làm (thử việc)</td></tr>
+                            <tr><td>P</td><td>Phép nửa ngày (0,5P)</td></tr>
+                            <tr><td>Trống</td><td>Chủ nhật/nghỉ</td></tr>
+                        </table>
+                        
+                        <p style="margin-top:0.8rem;margin-bottom:0.5rem;font-weight:600;">🔹 Tính công</p>
+                        <p style="font-size:0.85rem;">Tổng ngày công = Σ các ngày có mặt<br>
+                        Phân biệt: Chính thức / Thử việc</p>
+                        
+                        <div class="note-box">
+                            <strong>📊 Sheet:</strong> "BCC T01.2026" - Bảng chấm công chi tiết theo từng ngày
+                        </div>
+                    </div>
+
+                    <!-- 8. GTGC -->
+                    <div class="mechanism-card">
+                        <div class="mechanism-title">8. 💰 Giảm trừ gia cảnh (GTGC)</div>
+                        
+                        <div class="mechanism-formula">
+                            GTGC = 11tr (bản thân) + 4.4tr × Số người PT
+                        </div>
+                        
+                        <p style="margin-bottom:0.5rem;font-weight:600;">🔹 Mức GTGC</p>
+                        <table class="mechanism-table">
+                            <tr><th>Loại</th><th>Số người</th><th>GTGC</th></tr>
+                            <tr><td>1.0</td><td>Chỉ bản thân</td><td>11tr</td></tr>
+                            <tr><td>2.0</td><td>+1 người PT</td><td>15.4tr</td></tr>
+                            <tr><td>3.0</td><td>+2 người PT</td><td>19.8tr</td></tr>
+                        </table>
+                        
+                        <p style="margin-top:0.8rem;margin-bottom:0.5rem;font-weight:600;">🔹 Tính thuế TNCN</p>
+                        <p style="font-size:0.85rem;">Thu nhập tính thuế = Tổng lương - GTGC - BHXH<br>
+                        Thuế TNCN = Thu nhập × Biểu lũy tiến</p>
+                        
+                        <div class="note-box">
+                            <strong>📊 Sheet:</strong> "GTGC T1" - 91 nhân viên có đăng ký GTGC
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Phương án triển khai -->
+        <div id="solution" class="tab-content">
+            
+            <!-- MỤC TIÊU & PHẠM VI -->
+            <div class="section">
+                <div class="section-title">🎯 Mục Tiêu & Phạm Vi Dự Án</div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                    <!-- Mục tiêu -->
+                    <div style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 3px solid #10b981; border-radius: 0.8rem; padding: 1.5rem;">
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #047857; margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="font-size: 2.5rem; margin-right: 0.8rem;">🎯</span>
+                            Mục Tiêu Dự Án
+                        </div>
+                        
+                        <div style="background: white; border-left: 4px solid #10b981; padding: 1rem; margin-bottom: 1rem; border-radius: 0.4rem;">
+                            <div style="font-weight: 700; color: #047857; margin-bottom: 0.5rem; font-size: 1.05rem;">1️⃣ Tự động hóa tính toán Hoa hồng & Thưởng</div>
+                            <p style="font-size: 0.9rem; color: #374151; line-height: 1.6;">
+                                Xây dựng file Excel tự động tính toán hoa hồng GĐKD/TPKD/NVKD và thưởng dự án theo cơ chế M0/M1/M2. 
+                                Kết nối với hệ thống Payroll để đồng bộ dữ liệu lương cuối tháng.
+                            </p>
+                            <div style="margin-top: 0.8rem; padding: 0.6rem; background: #f0fdf4; border-radius: 0.3rem; font-size: 0.85rem;">
+                                <strong>📊 Output:</strong> Excel template + ETL pipeline tự động
+                            </div>
+                        </div>
+                        
+                        <div style="background: white; border-left: 4px solid #10b981; padding: 1rem; border-radius: 0.4rem;">
+                            <div style="font-weight: 700; color: #047857; margin-bottom: 0.5rem; font-size: 1.05rem;">2️⃣ Dashboard Báo cáo phân quyền</div>
+                            <p style="font-size: 0.9rem; color: #374151; line-height: 1.6;">
+                                Xây dựng dashboard Power BI với phân quyền theo vị trí: Nhân viên xem lương cá nhân, GĐKD xem team, BOD xem toàn công ty.
+                            </p>
+                            <div style="margin-top: 0.8rem; padding: 0.6rem; background: #f0fdf4; border-radius: 0.3rem; font-size: 0.85rem;">
+                                <strong>📊 Output:</strong> Dashboard Power BI phân quyền 3 cấp
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phạm vi -->
+                    <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 3px solid #f59e0b; border-radius: 0.8rem; padding: 1.5rem;">
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #92400e; margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="font-size: 2.5rem; margin-right: 0.8rem;">📋</span>
+                            Phạm Vi Triển Khai
+                        </div>
+                        
+                        <div style="background: white; padding: 1rem; border-radius: 0.4rem; margin-bottom: 0.8rem;">
+                            <div style="font-weight: 700; color: #92400e; margin-bottom: 0.6rem;">✅ Trong phạm vi</div>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9rem;">
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #10b981; font-weight: bold;">✓</span>
+                                    File Excel tính HH/Thưởng tự động
+                                </li>
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #10b981; font-weight: bold;">✓</span>
+                                    Đồng bộ Excel → Payroll tự động
+                                </li>
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #10b981; font-weight: bold;">✓</span>
+                                    Đồng bộ Payroll → Data Warehouse
+                                </li>
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #10b981; font-weight: bold;">✓</span>
+                                    Dashboard Power BI phân quyền
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: white; padding: 1rem; border-radius: 0.4rem;">
+                            <div style="font-weight: 700; color: #92400e; margin-bottom: 0.6rem;">💻 Phần mềm Base (có sẵn)</div>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9rem;">
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                    Hệ thống Payroll hiện tại
+                                </li>
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                    Chấm công (BCC, ngày công)
+                                </li>
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                    Tính lương cứng, phụ cấp
+                                </li>
+                                <li style="padding: 0.3rem 0; padding-left: 1.3rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: #3b82f6; font-weight: bold;">✓</span>
+                                    Khấu trừ BHXH, GTGC, thuế
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">🚀 Phương Án Triển Khai Chi Tiết</div>
+                
+                <!-- Phase 1 -->
+                <div class="solution-phase">
+                    <div class="phase-header">
+                        <div class="phase-number">1</div>
+                        <div class="phase-title">File Excel Tính Hoa Hồng Tự Động</div>
+                    </div>
+                    <div class="phase-content">
+                        <p style="margin-bottom:1rem;color:#64748b;font-size:0.95rem;">Xây dựng file Excel tự động tính hoa hồng theo cơ chế GĐKD/TPKD/NVKD</p>
+                        
+                        <ul class="phase-steps">
+                            <li><strong>Sheet Input:</strong> Nhập DS ký HĐ, mã NV, khối quản lý</li>
+                            <li><strong>Sheet Cơ chế:</strong> Bảng % HH theo mức M0/M1/M2 cho từng vị trí</li>
+                            <li><strong>Sheet Tính toán:</strong> Công thức IF, VLOOKUP, SUMIF tự động tính HH</li>
+                            <li><strong>Sheet Output:</strong> Bảng lương tổng hợp theo format Payroll</li>
+                            <li><strong>Validation:</strong> Kiểm tra mã NV hợp lệ, số âm, duplicate</li>
+                        </ul>
+                        
+                        <div class="note-box" style="margin-top:1rem;">
+                            <strong>⏱️ Thời gian:</strong> 2 tuần | <strong>👤 Thực hiện:</strong> Data Analyst
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="solution-phase">
+                    <div class="phase-header">
+                        <div class="phase-number">2</div>
+                        <div class="phase-title">Đồng Bộ Excel → Payroll Tự Động</div>
+                    </div>
+                    <div class="phase-content">
+                        <p style="margin-bottom:1rem;color:#64748b;font-size:0.95rem;">Tự động đẩy dữ liệu HH/Thưởng từ Excel vào hệ thống Payroll</p>
+                        
+                        <ul class="phase-steps">
+                            <li><strong>Script Python:</strong> Đọc file Excel output → chuyển thành data chuẩn</li>
+                            <li><strong>Kết nối Payroll:</strong> API hoặc import trực tiếp vào database</li>
+                            <li><strong>Mapping dữ liệu:</strong> Mã NV, HH GĐKD/TPKD/NVKD, Thưởng DA → trường Payroll</li>
+                            <li><strong>Xử lý lỗi:</strong> Log mã NV không tồn tại, số liệu âm, duplicate</li>
+                            <li><strong>Chạy tự động:</strong> Ngày 28 hàng tháng (trước khi tính lương)</li>
+                        </ul>
+                        
+                        <div class="note-box" style="margin-top:1rem;">
+                            <strong>⏱️ Thời gian:</strong> 2 tuần | <strong>👤 Thực hiện:</strong> Backend Developer
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="solution-phase">
+                    <div class="phase-header">
+                        <div class="phase-number">3</div>
+                        <div class="phase-title">Đồng Bộ Payroll → Data Warehouse</div>
+                    </div>
+                    <div class="phase-content">
+                        <p style="margin-bottom:1rem;color:#64748b;font-size:0.95rem;">Đưa dữ liệu lương vào Data Warehouse để báo cáo và phân tích</p>
+                        
+                        <ul class="phase-steps">
+                            <li><strong>Đồng bộ tự động:</strong> Lấy dữ liệu mới từ Payroll mỗi ngày</li>
+                            <li><strong>Thiết kế bảng:</strong> Bảng lương theo tháng, nhân viên, khối, dự án</li>
+                            <li><strong>Kiểm tra chất lượng:</strong> So sánh tổng lương DWH vs Payroll</li>
+                            <li><strong>Lưu lịch sử:</strong> Giữ dữ liệu lương 5 năm để audit</li>
+                        </ul>
+                        
+                        <div class="note-box" style="margin-top:1rem;">
+                            <strong>⏱️ Thời gian:</strong> 3 tuần | <strong>👤 Thực hiện:</strong> Data Engineer
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="solution-phase">
+                    <div class="phase-header">
+                        <div class="phase-number">4</div>
+                        <div class="phase-title">Dashboard Power BI Phân Quyền</div>
+                    </div>
+                    <div class="phase-content">
+                        <p style="margin-bottom:1rem;color:#64748b;font-size:0.95rem;">Xây dựng dashboard báo cáo lương với phân quyền 3 cấp</p>
+                        
+                        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #d1fae5 100%); border: 3px solid #10b981; border-radius: 0.6rem; padding: 1.2rem; margin-bottom: 1rem;">
+                            <div style="font-weight: 700; color: #047857; margin-bottom: 0.8rem; font-size: 1.05rem;">🎯 Output Chính</div>
+                            
+                            <div style="background: white; padding: 1rem; border-radius: 0.4rem;">
+                                <div style="font-weight: 700; color: #047857; margin-bottom: 0.5rem;">📊 Dashboard Power BI Phân Quyền</div>
+                                <ul style="list-style: none; padding: 0; font-size: 0.9rem; margin-left: 0;">
+                                    <li style="padding: 0.3rem 0;">✓ <strong>Nhân viên:</strong> Xem lương cá nhân (Lương cứng + HH + Thưởng - Khấu trừ)</li>
+                                    <li style="padding: 0.3rem 0;">✓ <strong>GĐKD/TPKD:</strong> Xem lương toàn team + DS team + So sánh HH</li>
+                                    <li style="padding: 0.3rem 0;">✓ <strong>BOD/HR:</strong> Xem tất cả + Chi phí theo khối/dự án + Trend tháng</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <ul class="phase-steps">
+                            <li><strong>Thiết kế Dashboard:</strong> 3 view riêng theo quyền (NV / GĐKD / BOD)</li>
+                            <li><strong>Row-Level Security:</strong> Filter data theo user login</li>
+                            <li><strong>Kết nối Data Warehouse:</strong> Lấy dữ liệu từ DWH đã đồng bộ</li>
+                            <li><strong>Publish lên Power BI Service:</strong> Phân quyền workspace</li>
+                        </ul>
+                        
+                        <div class="note-box" style="margin-top:1rem;">
+                            <strong>⏱️ Thời gian:</strong> 2 tuần | <strong>👤 Thực hiện:</strong> BI Developer<br>
+                            <strong>🎯 Kết quả:</strong> Dashboard phân quyền 3 cấp trên Power BI Service
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline tổng thể -->
+                <div class="section" style="margin-top:2rem;">
+                    <div class="section-title">📅 Timeline Tổng Thể</div>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-title">Tuần 1-2: Phase 1</div>
+                                <div class="timeline-desc">Xây dựng file Excel tính com doanh số</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-title">Tuần 3-5: Phase 2</div>
+                                <div class="timeline-desc">Tích hợp đường ống Excel → Payroll</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-title">Tuần 6-9: Phase 3</div>
+                                <div class="timeline-desc">Xây dựng đường ống Payroll → Data Warehouse</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-title">Tuần 10-11: Phase 4</div>
+                                <div class="timeline-desc">Dashboard Power BI phân quyền</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-title">Tuần 12: UAT & Go-live</div>
+                                <div class="timeline-desc">User Acceptance Testing và triển khai production</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="note-box" style="margin-top:1.5rem;">
+                        <strong>⏱️ Tổng thời gian:</strong> 12 tuần (~3 tháng)<br>
+                        <strong>👥 Team size:</strong> 4 người (1 Data Analyst, 1 Data Engineer, 1 Backend Dev, 1 BI Developer)<br>
+                        <strong>💰 Ước tính chi phí:</strong> Liên hệ để báo giá chi tiết
+                    </div>
+                </div>
+
+                <!-- Lợi ích -->
+                <div class="section" style="margin-top:2rem;">
+                    <div class="section-title">✨ Lợi Ích Khi Triển Khai</div>
+                    
+                    <div class="mechanism-grid">
+                        <div class="mechanism-card">
+                            <div class="mechanism-title">⚡ Tự động hóa</div>
+                            <p style="font-size:0.9rem;line-height:1.6;">Giảm 90% thời gian tính lương thủ công. Từ 3 ngày → 2 giờ mỗi tháng.</p>
+                        </div>
+                        
+                        <div class="mechanism-card">
+                            <div class="mechanism-title">🎯 Chính xác</div>
+                            <p style="font-size:0.9rem;line-height:1.6;">Loại bỏ sai sót do nhập tay. Công thức chuẩn hóa, validation tự động.</p>
+                        </div>
+                        
+                        <div class="mechanism-card">
+                            <div class="mechanism-title">📊 Minh bạch</div>
+                            <p style="font-size:0.9rem;line-height:1.6;">Nhân viên xem phiếu lương mọi lúc. Quản lý theo dõi chi phí realtime.</p>
+                        </div>
+                        
+                        <div class="mechanism-card">
+                            <div class="mechanism-title">🔐 Bảo mật</div>
+                            <p style="font-size:0.9rem;line-height:1.6;">Phân quyền chặt chẽ. Audit log đầy đủ. Tuân thủ PDPA/GDPR.</p>
+                        </div>
+                        
+                        <div class="mechanism-card">
+                            <div class="mechanism-title">📈 Phân tích</div>
+                            <p style="font-size:0.9rem;line-height:1.6;">Dashboard BOD theo dõi chi phí lương theo khối/dự án/tháng.</p>
+                        </div>
+                        
+                        <div class="mechanism-card">
+                            <div class="mechanism-title">🚀 Mở rộng</div>
+                            <p style="font-size:0.9rem;line-height:1.6;">Dễ dàng thêm cơ chế mới. Tích hợp với các hệ thống khác.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <p>📞 Liên hệ: Phòng Hành chính Nhân sự | ✉️ hr@ahsproperty.vn</p>
+            <p style="margin-top: 0.4rem; opacity: 0.8;">
+                Tài liệu hệ thống tính lương tháng 01/2026
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
